@@ -10,7 +10,7 @@ npm test
 npm start
 ```
 
-Open the printed local URL. Click the view, walk with WASD, and press E to talk or use something in front of you. Number keys pick a dialogue line.
+Open the printed local URL, or play the published build at https://maxbo.me/escape-from-woomera-wasm2/ (`.github/workflows/pages.yml` deploys `master`). Click the view, walk with WASD, and press E to talk or use something in front of you. Number keys pick a dialogue line.
 
 `npm run e2e` plays the prototype from the introduction to the positive ending in headless Chromium against a running `npm run dev` (`--video DIR` records it). It needs `npx playwright install chromium` once.
 

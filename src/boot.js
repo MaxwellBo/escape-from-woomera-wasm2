@@ -27,7 +27,7 @@ function writeFile(FS, path, bytes) {
 }
 
 async function mountGame(FS) {
-  const response = await fetch("/manifest.json");
+  const response = await fetch("manifest.json");
   if (!response.ok) throw new Error("manifest " + response.status);
   const files = await response.json();
   setStatus("Loading " + files.length + " game files…");
@@ -36,7 +36,7 @@ async function mountGame(FS) {
   async function worker() {
     while (queue.length) {
       const path = queue.shift();
-      const file = await fetch("/" + path);
+      const file = await fetch(path);
       if (!file.ok) throw new Error(path + " " + file.status);
       writeFile(FS, "/" + path, new Uint8Array(await file.arrayBuffer()));
       done += 1;
